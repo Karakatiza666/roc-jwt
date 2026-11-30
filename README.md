@@ -25,7 +25,7 @@ Two modules, `Jwt` and `Jwk`.
 | --- | --- |
 | `Jwt.decode` | `Str, Jwt.Options -> Try(Jwt.Token, Jwt.Error)` |
 | `Jwt.check` | `Jwt.Claims, Jwt.Rules -> Try({}, Jwt.Error)` |
-| `Jwt.claims_as` | `Jwt.Token -> Try(c, Jwt.Error) where [c.Json.Parseable([InvalidJson(Str), ..errs])]` |
+| `Jwt.claims_as` | `Jwt.Token -> Try(c, Jwt.Error) where [c.Json.Parseable([InvalidJson(Str)])]` |
 | `Jwt.alg_to_str` | `Jwt.Alg -> Str` |
 | `Jwt.alg_from_str` | `Str -> Try(Jwt.Alg, [UnknownAlg])` |
 | `Jwt.all_algs` | `List(Jwt.Alg)` |
@@ -167,7 +167,7 @@ Note: `decode` gives `token.claims` before the signature is verified, so that `J
 | WebCrypto | `scripts/webcrypto.sh`: `roc tests/webcrypto.roc` prints `Jwk.to_public_json` of the RS256, PS256, ES256 and EdDSA test keys (selected with `Jwk.parse_set` and `Jwk.select`); `scripts/webcrypto.mjs` imports each text with Node `crypto.subtle.importKey("jwk", ...)` and verifies the token signature over `signing_input`. Two mutants of `to_public_json` (RSA with no `e`, EC with `x` and `y` swapped) must fail the import. | `scripts/webcrypto.sh ROC` (also in `scripts/test.sh`) |
 | Mutants | `scripts/mutants.py`: 10 mutants of the trickiest rules (alg `none`, the allowlist, the `exp` and `nbf` leeway compare, `aud` list any/all, the `aud` list parse, canonical base64url, the signing input, `select` across key types, `crit`). All are killed. | `python3 -I scripts/mutants.py ROC` |
 
-`scripts/test.sh [ROC]` runs `roc check`, `roc fmt --check`, the L0 tests, the L1 target and the WebCrypto check. Use the nightly in `.roc-version` (nightly-2026-10-31-f7bef6b, the nightly of the Talon Worker).
+`scripts/test.sh [ROC]` runs `roc check`, `roc fmt --check`, the L0 tests, the L1 target and the WebCrypto check. Use the nightly in `.roc-version` (nightly-2026-11-27-f79ae91, the nightly of the Roc Cloudflare Workers platform 0.0.11).
 
 ## Dependencies
 

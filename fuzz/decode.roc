@@ -1,6 +1,6 @@
 app [target] {
 	base64: "https://github.com/niclas-ahden/roc-base64/releases/download/1.0.2/DQBxATK6BtaCWe56bCmkMgdKJR2Ym8NiZZLhYCAgtLac.tar.zst",
-	fuzz: platform "https://github.com/lukewilliamboswell/roc-fuzz/releases/download/0.4.3/41NK5FShyGC9Z8HNpUdUeXMWwLmLNfFxsfmLvdPL4Fxb.tar.zst",
+	fuzz: platform "https://github.com/lukewilliamboswell/roc-fuzz/releases/download/0.8.0/BUNcJDHxCd7xLVSe3WBioyXqR6tm1MqXwzwGgtnmqK43.tar.zst",
 	pkg: "../package/main.roc",
 }
 
@@ -26,6 +26,8 @@ algs : Jwt.Options
 algs = Jwt.Options.{ algs: [RS256, ES256, HS256] }
 
 Input := { seed : U64, cut : U64, drop : U64, insert : List(U8), raw : Bool }.{
+	encoder_for : _
+	parser_for : _
 	generator_for : Fuzz.FuzzEncoding -> Fuzz.Generator(Input)
 	generator_for = |_| {
 		seed: Fuzz.u64,
@@ -86,5 +88,6 @@ target = Fuzz.target_with({
 	name: "decode",
 	generator: Input.generator_for(Default),
 	test,
+	examples: [],
 	show: |input| Str.inspect(input),
 })

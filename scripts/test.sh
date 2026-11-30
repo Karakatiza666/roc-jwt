@@ -29,9 +29,9 @@ for f in tests/*.roc; do run "$ROC" test "$f" --no-cache; done
 mkdir -p "$W/fuzz"
 for f in fuzz/*.roc; do
 	n=$(basename "$f" .roc)
-	rm -rf "$W/fuzz/art-$n"
+	rm -rf "$W/fuzz/art-$n"; mkdir -p "$W/fuzz/art-$n"
 	run "$FUZZ_ROC" build --fuzz "$f" --output="$W/fuzz/$n"
-	run "$W/fuzz/$n" run --runs="$RUNS" --seed=1 --time=0 --artifact-dir="$W/fuzz/art-$n"
+	run "$W/fuzz/$n" run --runs="$RUNS" --seed=1 --time=0 --report-dir="$W/fuzz/art-$n"
 done
 # K5 in a real WebCrypto (needs node; skipped with a note when node is not there).
 if command -v node >/dev/null; then run "$HERE/scripts/webcrypto.sh" "$ROC"; else echo "== SKIPPED scripts/webcrypto.sh: no node"; fi

@@ -203,7 +203,7 @@ Jwt :: [].{
 	## `Try(T, [Missing])` fields for the claims that can be missing). A
 	## payload that does not fit the type is `BadJson(Payload)`.
 	claims_as : Jwt.Token -> Try(c, Jwt.Error)
-		where [c.Json.Parseable([InvalidJson(Str), ..errs])]
+		where [c.Json.Parseable([InvalidJson(Str)])]
 	claims_as = |token| Json.parse(token.payload).map_err(|_| BadJson(Payload))
 
 	## The `alg` text of RFC 7518 (`RS256`, `EdDSA`, ...).

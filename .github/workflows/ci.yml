@@ -17,7 +17,7 @@ concurrency:
 # Paths and limits. Change them here only.
 env:
   # The pinned nightly, the same as .roc-version. A release in roc-lang/nightlies.
-  ROC_NIGHTLY: nightly-2026-10-31-f7bef6b
+  ROC_NIGHTLY: nightly-2026-11-27-f79ae91
   # The package entry point.
   PACKAGE_MAIN: package/main.roc
   # The L0 test apps. Each one is a separate roc test run.
@@ -128,8 +128,9 @@ jobs:
           for target in "${targets[@]}"; do
             echo "::group::$target"
             if roc build --fuzz "$target.roc" \
+              && mkdir -p "$ARTIFACT_ROOT/$target" \
               && "./$target" run --runs="$FUZZ_RUNS" --seed="$FUZZ_SEED" --time=0 \
-                --artifact-dir="$ARTIFACT_ROOT/$target"; then
+                --report-dir="$ARTIFACT_ROOT/$target"; then
               echo "::endgroup::"
             else
               echo "::endgroup::"
